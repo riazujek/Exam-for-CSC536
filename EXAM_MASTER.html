@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<!--
+  HOW TO USE (read this once)
+  1. File > Save As > answer.html. Edit the COPY, keep this one to look at.
+  2. In answer.html, DELETE the big NOTES comment at the bottom.
+  3. DELETE any block you do not need (from START to END). Nothing else
+     breaks, and the top menu updates by itself.
+  4. Change the words. You do not need to touch the CSS or JavaScript.
+  5. Right-click answer.html > Open with Live Server.
+
+  FIND THINGS (Cmd+F)
+  "START 1" hero       "START 2" before video   "START 3" video + notes
+  "START 4" cards      "START 5" accordion      "START 6" summary table
+  "START 7" quiz       "START 8" matching game  "START 9" form
+  "COLOURS" theme      "NOTES" theory           "Ch7" one chapter
+
+  NEED SOMETHING ELSE? Cmd+F "PARTS SHELF". Copy a whole <section> from
+  there and paste it before </main>. It works straight away.
+  SEE EVERY PART WORKING: add #all to the end of the address bar, then
+  reload the page.
+
+  SPLIT SCREEN: press Cmd+\ to see notes and code side by side.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>My Lesson</title>
+<style>
+/* ===== COLOURS (change these 4 lines to change the whole theme) =====
+   Blue:   --accent:#1d4f91; --dark:#12335f; --soft:#ebf1f8; --line:#bccbdd;
+   Purple: --accent:#5b3a8c; --dark:#3d2563; --soft:#f1edf7; --line:#cdc1de;
+   Maroon: --accent:#8a2741; --dark:#5e172a; --soft:#f8edf0; --line:#dfc2ca; */
+:root {
+  --accent: #0a6b57;
+  --dark: #064739;
+  --soft: #eaf3f0;
+  --line: #b9cfc8;
+  --ink: #14302a;
+  --mark: #ffdf80;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 1.125rem; line-height: 1.6; color: var(--ink); background: #fff; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+p { margin: 0 0 1em; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { width: min(1100px, 100% - 2rem); margin: 0 auto; }
+section { padding: 3rem 0; }
+.box { background: var(--soft); border-radius: 10px; padding: 1.4rem; }
+.gap { margin-top: 1.5rem; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+
+/* one button style everywhere */
+.btn { display: inline-block; min-height: 48px; padding: 0.6rem 1.3rem; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; color: #fff; background: var(--accent); border: 2px solid var(--accent); border-radius: 10px; }
+.btn:hover { background: var(--dark); }
+.btn.outline { background: #fff; color: var(--accent); }
+.btn.outline:hover { background: var(--soft); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20; background: #fff; padding: 0.8rem; }
+
+/* top bar */
+header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0; }
+#menu { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+#menu a { display: block; padding: 0.6rem 0.7rem; color: var(--ink); font-weight: 600; text-decoration: none; }
+#menu a:hover { background: var(--soft); }
+.size button { min-width: 48px; min-height: 44px; font: inherit; cursor: pointer; background: #fff; border: 2px solid var(--line); border-radius: 8px; }
+.hero { background: var(--soft); padding: 4.5rem 0; }
+
+/* inputs */
+input[type="text"], input[type="email"], input[type="number"], input[type="password"], input[type="date"], select, textarea { width: 100%; max-width: 30rem; min-height: 48px; padding: 0.5rem 0.8rem; font: inherit; color: var(--ink); background: #fff; border: 2px solid #47625b; border-radius: 10px; }
+input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); }
+
+/* video with notes beside it */
+.watch { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: start; }
+.video { aspect-ratio: 16 / 9; background: var(--ink); border-radius: 10px; overflow: hidden; display: grid; place-items: center; }
+.video iframe { width: 100%; height: 100%; border: 0; }
+.notes { display: grid; gap: 6px; }
+.notes button { min-height: 52px; padding: 0.5rem 0.9rem; text-align: left; font: inherit; color: var(--ink); cursor: pointer; background: var(--soft); border: 2px solid transparent; border-radius: 10px; }
+.notes button.now { background: var(--mark); border-color: var(--ink); }
+
+/* cards, accordion, table */
+.card { background: var(--soft); border-radius: 10px; padding: 1.2rem; }
+details { border: 2px solid var(--line); border-radius: 10px; padding: 0.7rem 1rem; margin-bottom: 0.6rem; background: #fff; }
+summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+details[open] summary { margin-bottom: 0.6rem; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: var(--accent); color: #fff; }
+
+/* quiz */
+fieldset { border: 0; margin: 0 0 1.2rem; padding: 1.2rem; background: var(--soft); border-radius: 10px; min-width: 0; }
+legend { float: left; width: 100%; font-weight: 700; margin-bottom: 0.5rem; }
+legend + * { clear: both; }
+fieldset label { display: block; padding: 0.35rem 0; cursor: pointer; }
+.level { font-size: 1rem; color: #47625b; margin: 0 0 0.4rem; }
+.feedback { margin: 0.8rem 0 0; padding: 0.7rem 1rem; background: #fff; border: 2px solid #17663a; border-radius: 8px; }
+.feedback.wrong { border-color: #a3261b; }
+.result { font-size: 1.6rem; font-weight: 800; margin-top: 1rem; }
+
+/* matching game */
+.match button { display: block; width: 100%; min-height: 52px; margin-bottom: 0.6rem; padding: 0.5rem 1rem; font: inherit; color: var(--ink); text-align: left; cursor: pointer; background: #fff; border: 2px solid var(--accent); border-radius: 10px; }
+.match button.picked { background: var(--mark); }
+.match button.done { background: var(--soft); border-color: #17663a; opacity: 0.7; }
+
+/* ===== styles for the PARTS SHELF ===== */
+.layout { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; }
+.layout aside a { display: block; padding: 0.6rem; }
+.tabbar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.flip { min-height: 150px; padding: 1rem; font: inherit; cursor: pointer; color: #fff; background: var(--accent); border: 2px solid var(--accent); border-radius: 10px; }
+.flip .back, .flip.turned .front { display: none; }
+.flip.turned { background: var(--soft); color: var(--ink); }
+.flip.turned .back { display: block; }
+.order { max-width: 36rem; padding: 0; list-style: none; }
+.order li { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; padding: 0.5rem 0.8rem; background: var(--soft); border: 2px solid transparent; border-radius: 10px; }
+.order li span { flex: 1; }
+.order li.right { border-color: #17663a; }
+.order li.wrong { border-color: #a3261b; }
+.slides { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
+.slides figure { flex: 0 0 min(380px, 85%); margin: 0; scroll-snap-align: start; }
+.picture { height: 220px; display: grid; place-items: center; background: var(--soft); border-radius: 10px; }
+.labelled { position: relative; max-width: 640px; aspect-ratio: 16 / 9; background: var(--soft); border-radius: 10px; }
+.pin { position: absolute; padding: 0.2rem 0.7rem; font-weight: 700; background: var(--mark); border-radius: 99px; }
+dialog { max-width: 460px; padding: 1.5rem; border: 0; border-radius: 10px; }
+dialog::backdrop { background: rgba(6, 71, 57, 0.75); }
+.clock { font-size: 3rem; font-weight: 800; margin: 0; }
+progress { width: 100%; max-width: 30rem; height: 20px; accent-color: var(--accent); }
+.todo label { display: block; padding: 0.4rem 0; }
+.memory { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.6rem; max-width: 640px; }
+.memory button { min-height: 90px; font: inherit; font-weight: 700; cursor: pointer; color: #fff; background: var(--accent); border: 2px solid var(--accent); border-radius: 10px; }
+.memory button.up { background: var(--soft); color: var(--ink); }
+.memory button.found { background: var(--mark); color: var(--ink); }
+.track { position: relative; display: flex; justify-content: space-between; max-width: 640px; padding: 2rem 0; }
+.node { position: relative; z-index: 2; padding: 0.7rem 1rem; font-weight: 700; color: #fff; background: var(--accent); border-radius: 10px; }
+.dot { position: absolute; top: calc(50% - 12px); left: 0; width: 24px; height: 24px; background: var(--mark); border: 2px solid var(--ink); border-radius: 50%; animation: travel 4s infinite; }
+@keyframes travel { to { left: calc(100% - 24px); } }
+.certificate .box { max-width: 640px; text-align: center; border: 6px double var(--accent); }
+@media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+@media print { header, footer, .skip, section:not(.certificate) { display: none; } }
+
+footer { background: var(--dark); color: #fff; padding: 1.5rem 0; }
+@media (max-width: 800px) { .two, .watch { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <div class="wrap">
+    <strong>OSI Model</strong>
+    <nav aria-label="Main"><ul id="menu"></ul></nav>   <!-- fills itself -->
+    <div class="size">
+      <button type="button" class="btn outline" data-size="-10" aria-label="Smaller text">A-</button>
+      <button type="button" class="btn outline" data-size="10" aria-label="Bigger text">A+</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= START 1: HERO (big heading) ================= -->
+<section class="hero">
+  <div class="wrap">
+    <h1>How data travels through a network</h1>
+    <p>One sentence that says what the learner will get from this page.</p>
+    <a class="btn" href="#main">Start the lesson</a>
+  </div>
+</section>
+<!-- ================= END 1 ================= -->
+
+<!-- ================= START 2: BEFORE (pre-scaffolding) ================= -->
+<section id="before" data-menu="Prepare">
+  <div class="wrap">
+    <h2>Before you start</h2>
+    <div class="two">
+      <div class="box">
+        <h3>You will be able to</h3>
+        <ul>
+          <li>Name all seven OSI layers in order after the video.</li>
+          <li>Explain the job of each layer in one sentence.</li>
+          <li>Score at least 4 out of 5 in the quiz.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Words to know first</h3>
+        <p><strong>Protocol:</strong> rules that devices follow to communicate.</p>
+        <p><strong>IP address:</strong> finds a device across networks.</p>
+        <p><strong>MAC address:</strong> the address of a network card.</p>
+      </div>
+    </div>
+    <div class="box gap">
+      <label for="prior">What do you already know? Write a quick guess.</label><br>
+      <textarea id="prior"></textarea>
+    </div>
+  </div>
+</section>
+<!-- ================= END 2 ================= -->
+
+<!-- ================= START 3: VIDEO + NOTES ================= -->
+<section id="watch" data-menu="Watch">
+  <div class="wrap">
+    <h2>Watch and follow</h2>
+    <p>The matching note lights up as the video plays. Select a note to jump there.</p>
+    <div class="watch">
+      <div>
+        <div class="video">
+          <!-- change only the 11 characters after /embed/ -->
+          <iframe id="player" title="Lesson video"
+            src="https://www.youtube.com/embed/vv4y_uOneC0?enablejsapi=1&rel=0"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <p><a id="ytLink" target="_blank" rel="noopener" href="#">Watch on YouTube</a> (turn on CC for captions)</p>
+      </div>
+      <!-- data-time = seconds into the video. CHECK THESE against the video -->
+      <div class="notes">
+        <button type="button" data-time="120"><strong>7 Application</strong>: apps use the network</button>
+        <button type="button" data-time="240"><strong>6 Presentation</strong>: translate, encrypt</button>
+        <button type="button" data-time="360"><strong>5 Session</strong>: start and end connections</button>
+        <button type="button" data-time="480"><strong>4 Transport</strong>: TCP and UDP</button>
+        <button type="button" data-time="640"><strong>3 Network</strong>: IP and routing</button>
+        <button type="button" data-time="770"><strong>2 Data Link</strong>: frames, MAC</button>
+        <button type="button" data-time="900"><strong>1 Physical</strong>: bits as signals</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= END 3 ================= -->
+
+<!-- ================= START 4: CARDS (topics, gallery, landing page) ================= -->
+<section id="topics" data-menu="Topics">
+  <div class="wrap">
+    <h2>Key ideas</h2>
+    <div class="three">
+      <article class="card">
+        <!-- <img src="photo.jpg" alt="Say what the picture shows"> -->
+        <h3>Router</h3>
+        <p>Works at layer 3.</p>
+        <details><summary>Show more</summary><p>Sends packets between networks.</p></details>
+      </article>
+      <article class="card">
+        <h3>Switch</h3>
+        <p>Works at layer 2.</p>
+        <details><summary>Show more</summary><p>Uses MAC addresses inside one network.</p></details>
+      </article>
+      <article class="card">
+        <h3>Cable</h3>
+        <p>Works at layer 1.</p>
+        <details><summary>Show more</summary><p>Carries bits as signals.</p></details>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ================= END 4 ================= -->
+
+<!-- ================= START 5: ACCORDION (chunks, steps, FAQ) ================= -->
+<section id="steps" data-menu="Steps">
+  <div class="wrap">
+    <h2>Step by step</h2>
+    <details open><summary>1. The app creates data</summary><p>You press send in a chat app.</p></details>
+    <details><summary>2. The data is split and addressed</summary><p>Segments get an IP address and a MAC address.</p></details>
+    <details><summary>3. The bits are sent</summary><p>Signals travel by cable or radio.</p></details>
+  </div>
+</section>
+<!-- ================= END 5 ================= -->
+
+<!-- ================= START 6: SUMMARY (post-scaffolding) ================= -->
+<section id="review" data-menu="Review">
+  <div class="wrap">
+    <h2>Summary</h2>
+    <div class="scroll">
+      <table>
+        <tr><th>Layer</th><th>Job</th><th>Data unit</th></tr>
+        <tr><td>7 Application</td><td>Network access for apps</td><td>Data</td></tr>
+        <tr><td>6 Presentation</td><td>Format and encrypt</td><td>Data</td></tr>
+        <tr><td>5 Session</td><td>Manage connections</td><td>Data</td></tr>
+        <tr><td>4 Transport</td><td>Deliver between programs</td><td>Segment</td></tr>
+        <tr><td>3 Network</td><td>Choose the path</td><td>Packet</td></tr>
+        <tr><td>2 Data Link</td><td>Local delivery</td><td>Frame</td></tr>
+        <tr><td>1 Physical</td><td>Send signals</td><td>Bits</td></tr>
+      </table>
+    </div>
+    <div class="box gap">
+      <p><strong>Memory trick:</strong> All People Seem To Need Data Processing.</p>
+      <label for="reflect">What was new to you?</label><br>
+      <textarea id="reflect"></textarea>
+    </div>
+  </div>
+</section>
+<!-- ================= END 6 ================= -->
+
+<!-- ================= START 7: QUIZ WITH SCORE =================
+  Radio (one answer): put data-correct on the right option.
+  Tick boxes (many answers): use type="checkbox", data-correct on each right one.
+  Dropdown (matching): data-answer="the right choice".
+  Typed: data-answer="word|other spelling" in small letters.
+  data-why = feedback. Give each new radio question a new name (q6, q7...).
+  The score counts your questions by itself. -->
+<section id="quiz" data-menu="Quiz">
+  <div class="wrap">
+    <h2>Quiz</h2>
+    <form class="quiz" novalidate>
+
+      <fieldset data-why="The Application layer is closest to the user.">
+        <legend>1. Which layer is closest to the user?</legend>
+        <p class="level">Skill: Remember</p>
+        <label><input type="radio" name="q1"> Physical</label>
+        <label><input type="radio" name="q1" data-correct> Application</label>
+        <label><input type="radio" name="q1"> Transport</label>
+        <p><em>Hint: it is layer 7.</em></p>
+      </fieldset>
+
+      <fieldset data-why="The receiver goes from layer 1 up to layer 7.">
+        <legend>2. True or false: the receiver reads from layer 1 up to layer 7.</legend>
+        <p class="level">Skill: Understand</p>
+        <label><input type="radio" name="q2" data-correct> True</label>
+        <label><input type="radio" name="q2"> False</label>
+      </fieldset>
+
+      <fieldset data-why="Segment, packet, frame.">
+        <legend>3. Match each layer to its data unit.</legend>
+        <p class="level">Skill: Remember</p>
+        <label>Transport <select data-answer="Segment"><option value="">Choose</option><option>Packet</option><option>Frame</option><option>Segment</option></select></label>
+        <label>Network <select data-answer="Packet"><option value="">Choose</option><option>Frame</option><option>Packet</option><option>Segment</option></select></label>
+        <label>Data Link <select data-answer="Frame"><option value="">Choose</option><option>Segment</option><option>Frame</option><option>Packet</option></select></label>
+      </fieldset>
+
+      <fieldset data-why="IP addresses and routing belong to the Network layer.">
+        <legend>4. A router reads IP addresses. Type the layer name.</legend>
+        <p class="level">Skill: Understand</p>
+        <input type="text" aria-label="Your answer" data-answer="network|network layer|layer 3|3">
+        <details><summary>Need a hint?</summary><p>Logical addresses.</p></details>
+      </fieldset>
+
+      <fieldset data-why="A cable is a Physical layer fault.">
+        <legend>5. A network cable is loose. Which layer has the fault?</legend>
+        <p class="level">Skill: Apply</p>
+        <label><input type="radio" name="q5"> Network</label>
+        <label><input type="radio" name="q5"> Data Link</label>
+        <label><input type="radio" name="q5" data-correct> Physical</label>
+      </fieldset>
+
+      <button class="btn">Check my answers</button>
+      <button class="btn outline" type="reset">Try again</button>
+      <p class="result" role="status"></p>
+    </form>
+  </div>
+</section>
+<!-- ================= END 7 ================= -->
+
+<!-- ================= START 8: MATCHING GAME =================
+  Same data-pair number = a correct pair. Meanings shuffle by themselves. -->
+<section id="game" data-menu="Game">
+  <div class="wrap">
+    <h2>Matching game</h2>
+    <p>Select a term, then its meaning.</p>
+    <div class="match">
+      <div class="two">
+        <div class="terms">
+          <button type="button" data-pair="1">TCP</button>
+          <button type="button" data-pair="2">DNS</button>
+          <button type="button" data-pair="3">HTTP</button>
+        </div>
+        <div class="meanings">
+          <button type="button" data-pair="1">Reliable delivery</button>
+          <button type="button" data-pair="2">Finds IP addresses</button>
+          <button type="button" data-pair="3">Loads web pages</button>
+        </div>
+      </div>
+      <p class="result" role="status"></p>
+    </div>
+  </div>
+</section>
+<!-- ================= END 8 ================= -->
+
+<!-- ================= START 9: FORM (register, login, feedback) ================= -->
+<section id="join" data-menu="Feedback">
+  <div class="wrap">
+    <h2>Tell us what you think</h2>
+    <form class="simple">
+      <p><label for="fname">Name</label><br><input type="text" id="fname" required></p>
+      <p><label for="femail">Email</label><br><input type="email" id="femail" required></p>
+      <p><label for="flevel">Level</label><br>
+        <select id="flevel" required><option value="">Choose</option><option>Beginner</option><option>Advanced</option></select></p>
+      <p><label for="fnote">Comment</label><br><textarea id="fnote"></textarea></p>
+      <button class="btn">Send</button>
+      <p role="status"></p>
+    </form>
+  </div>
+</section>
+<!-- ================= END 9 ================= -->
+
+</main>
+
+<footer><div class="wrap">Made by YOUR NAME (STUDENT ID). Video by TechTerms on YouTube.</div></footer>
+
+<!-- =====================================================================
+  PARTS SHELF. Nothing in here shows on the page.
+  Copy one whole <section> ... </section> and paste it before </main>.
+  side menu | tabs | flashcards | order the steps | memory game | gallery
+  labelled picture | pop-up | timer | checklist | animation | video/audio
+  login and more form fields | certificate
+====================================================================== -->
+<template id="shelf">
+
+<!-- SIDE MENU (course page with chapters) -->
+<section id="course" data-menu="Course">
+  <div class="wrap layout">
+    <aside class="box"><a href="#c1">Chapter 1</a><a href="#c2">Chapter 2</a></aside>
+    <div>
+      <h2 id="c1">Chapter 1</h2><p>Lesson text.</p>
+      <h2 id="c2">Chapter 2</h2><p>Lesson text.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TABS (1st button shows 1st panel, and so on) -->
+<section id="tabbed" data-menu="Tabs">
+  <div class="wrap tabs">
+    <h2>Learn it three ways</h2>
+    <div class="tabbar">
+      <button type="button" class="btn">Read</button>
+      <button type="button" class="btn">Example</button>
+      <button type="button" class="btn">Practise</button>
+    </div>
+    <div class="panel box"><p>The explanation.</p></div>
+    <div class="panel box"><p>A worked example.</p></div>
+    <div class="panel box"><p>Now you try.</p></div>
+  </div>
+</section>
+
+<!-- FLASHCARDS (click to flip) -->
+<section id="cards" data-menu="Flashcards">
+  <div class="wrap">
+    <h2>Flashcards</h2>
+    <div class="three">
+      <button type="button" class="flip"><span class="front">Router</span><span class="back">Sends packets between networks</span></button>
+      <button type="button" class="flip"><span class="front">Switch</span><span class="back">Connects devices in one network</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER THE STEPS (write them in the CORRECT order, they get mixed) -->
+<section id="ordering" data-menu="Order">
+  <div class="wrap">
+    <h2>Put the steps in order</h2>
+    <ol class="order">
+      <li>Analysis</li>
+      <li>Design</li>
+      <li>Development</li>
+      <li>Implementation</li>
+      <li>Evaluation</li>
+    </ol>
+    <button type="button" class="btn check-order">Check the order</button>
+    <p class="result" role="status"></p>
+  </div>
+</section>
+
+<!-- MEMORY GAME (same data-pair number = a pair) -->
+<section id="memorygame" data-menu="Memory">
+  <div class="wrap">
+    <h2>Memory game</h2>
+    <div class="memory">
+      <p data-pair="1">TCP</p><p data-pair="1">Reliable delivery</p>
+      <p data-pair="2">DNS</p><p data-pair="2">Finds IP addresses</p>
+      <p data-pair="3">HTTP</p><p data-pair="3">Loads web pages</p>
+    </div>
+    <p class="result" role="status"></p>
+  </div>
+</section>
+
+<!-- SWIPE GALLERY (swap each div for <img src="..." alt="...">) -->
+<section id="gallery" data-menu="Gallery">
+  <div class="wrap">
+    <h2>Gallery</h2>
+    <div class="slides" tabindex="0">
+      <figure><div class="picture">Picture 1</div><figcaption>Caption.</figcaption></figure>
+      <figure><div class="picture">Picture 2</div><figcaption>Caption.</figcaption></figure>
+      <figure><div class="picture">Picture 3</div><figcaption>Caption.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- LABELLED PICTURE (spatial contiguity) -->
+<section id="diagram" data-menu="Diagram">
+  <div class="wrap">
+    <h2>Parts of a network</h2>
+    <div class="labelled">
+      <!-- <img src="diagram.png" alt="Describe it"> -->
+      <span class="pin" style="left:8%; top:40%">Laptop</span>
+      <span class="pin" style="left:42%; top:20%">Router</span>
+      <span class="pin" style="left:72%; top:60%">Server</span>
+    </div>
+  </div>
+</section>
+
+<!-- POP-UP (instructions) -->
+<section id="help">
+  <div class="wrap">
+    <button type="button" class="btn open-pop">How to play</button>
+    <dialog>
+      <h3>How to play</h3>
+      <p>Write the instructions here.</p>
+      <form method="dialog"><button class="btn">Close</button></form>
+    </dialog>
+  </div>
+</section>
+
+<!-- COUNTDOWN TIMER (change data-seconds) -->
+<section id="countdown" data-menu="Timer">
+  <div class="wrap timer" data-seconds="60">
+    <p class="clock">1:00</p>
+    <button type="button" class="btn">Start timer</button>
+    <p class="result" role="status"></p>
+  </div>
+</section>
+
+<!-- CHECKLIST WITH PROGRESS BAR -->
+<section id="progress" data-menu="Progress">
+  <div class="wrap todo">
+    <h2>Your progress</h2>
+    <progress value="0" max="1"></progress>
+    <p class="result" role="status"></p>
+    <label><input type="checkbox"> I read the objectives</label>
+    <label><input type="checkbox"> I watched the video</label>
+    <label><input type="checkbox"> I finished the quiz</label>
+  </div>
+</section>
+
+<!-- ANIMATION (CSS only) -->
+<section id="motion" data-menu="Animation">
+  <div class="wrap">
+    <h2>How the data moves</h2>
+    <div class="track">
+      <span class="node">Laptop</span><span class="node">Router</span><span class="node">Server</span>
+      <span class="dot"></span>
+    </div>
+  </div>
+</section>
+
+<!-- YOUR OWN VIDEO AND AUDIO FILES -->
+<section id="media" data-menu="Media">
+  <div class="wrap">
+    <h2>Watch or listen</h2>
+    <video controls width="640" style="max-width:100%">
+      <source src="lesson.mp4" type="video/mp4">
+      <track kind="captions" src="lesson.vtt" srclang="en" label="English" default>
+    </video>
+    <p><audio controls src="narration.mp3"></audio></p>
+  </div>
+</section>
+
+<!-- LOGIN / REGISTER, with more field types -->
+<section id="login" data-menu="Register">
+  <div class="wrap">
+    <h2>Register</h2>
+    <form class="simple">
+      <p><label>Username<br><input type="text" required minlength="3"></label></p>
+      <p><label>Password<br><input type="password" required minlength="8"></label></p>
+      <p><label>Age<br><input type="number" min="5" max="99"></label></p>
+      <p><label>Date<br><input type="date"></label></p>
+      <p>How did you find us?
+        <label><input type="radio" name="found"> Friend</label>
+        <label><input type="radio" name="found"> Online</label></p>
+      <p><label><input type="checkbox" required> I agree to the rules</label></p>
+      <p><label>Rate it <input type="range" min="1" max="5"></label></p>
+      <button class="btn">Register</button>
+      <p role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- CERTIFICATE (prints only this block) -->
+<section id="certificate" class="certificate" data-menu="Certificate">
+  <div class="wrap">
+    <div class="box">
+      <h2>Certificate of completion</h2>
+      <p>This certifies that</p>
+      <h3 contenteditable="true">Type your name here</h3>
+      <p>completed the lesson.</p>
+    </div>
+    <p><button type="button" class="btn" onclick="print()">Print</button></p>
+  </div>
+</section>
+
+</template>
+
+<script>
+/* ===== Works with whatever blocks you keep. No need to edit. ===== */
+const all = (s, root = document) => [...root.querySelectorAll(s)];
+const mixed = list => list.sort(() => Math.random() - 0.5);
+
+/* preview: address ending in #all shows every part on the shelf */
+if (location.hash === "#all") document.querySelector("#main").append(document.querySelector("#shelf")?.content.cloneNode(true) || "");
+
+/* menu: one link for every section that has data-menu */
+all("section[data-menu]").forEach(s => {
+  document.querySelector("#menu")?.insertAdjacentHTML("beforeend", `<li><a href="#${s.id}">${s.dataset.menu}</a></li>`);
+});
+/* the hero button goes to the first section in the menu */
+const first = document.querySelector("section[data-menu]");
+if (first) all(".hero .btn").forEach(b => b.href = "#" + first.id);
+
+/* text size */
+let size = 100;
+all("[data-size]").forEach(b => b.onclick = () => {
+  size = Math.min(150, Math.max(90, size + Number(b.dataset.size)));
+  document.documentElement.style.fontSize = size + "%";
+});
+
+/* video and notes */
+const frame = document.querySelector("#player");
+if (frame) {
+  const url = "https://www.youtube.com/watch?v=" + frame.src.match(/embed\/([\w-]{11})/)[1];
+  const link = document.querySelector("#ytLink");
+  if (link) link.href = url;
+  let player;
+  if (location.protocol === "file:") {
+    frame.parentElement.innerHTML = `<a class="btn" target="_blank" href="${url}">Watch on YouTube</a>`;
+  } else {
+    const api = document.createElement("script");
+    api.src = "https://www.youtube.com/iframe_api";
+    document.head.append(api);
+    window.onYouTubeIframeAPIReady = () => {
+      const p = new YT.Player("player", { events: { onReady: () => player = p } });
+    };
+    setInterval(() => {
+      if (!player) return;
+      const passed = all("[data-time]").filter(b => player.getCurrentTime() >= b.dataset.time);
+      all("[data-time]").forEach(b => b.classList.toggle("now", b === passed.at(-1)));
+    }, 500);
+  }
+  all("[data-time]").forEach(b => b.onclick = () => {
+    if (player) { player.seekTo(Number(b.dataset.time), true); player.playVideo(); }
+    else window.open(url + "&t=" + b.dataset.time + "s", "_blank");
+  });
+}
+
+/* quiz: returns null if empty, else true or false */
+function mark(q) {
+  const ticks = all("input[type=radio], input[type=checkbox]", q);
+  const fields = all("select, input[type=text]", q);
+  if (ticks.length && !ticks.some(t => t.checked)) return null;
+  if (fields.some(f => !f.value.trim())) return null;
+  return ticks.every(t => t.checked === t.hasAttribute("data-correct")) &&
+    fields.every(f => f.dataset.answer.toLowerCase().split("|").includes(f.value.trim().toLowerCase()));
+}
+all("form.quiz").forEach(form => {
+  const result = form.querySelector(".result");
+  const clear = () => { all(".feedback", form).forEach(f => f.remove()); result.textContent = ""; };
+  form.onreset = clear;
+  form.onsubmit = e => {
+    e.preventDefault();
+    clear();
+    const questions = all("fieldset", form);
+    const marks = questions.map(mark);
+    if (marks.includes(null)) { result.textContent = "Please answer every question."; return; }
+    questions.forEach((q, i) => q.insertAdjacentHTML("beforeend",
+      `<p class="feedback ${marks[i] ? "" : "wrong"}"><strong>${marks[i] ? "✓ Correct." : "✗ Not quite."}</strong> ${q.dataset.why || ""}</p>`));
+    const score = marks.filter(Boolean).length;
+    result.textContent = `Score: ${score} / ${marks.length} (${Math.round(score / marks.length * 100)}%). ` +
+      (score / marks.length >= 0.8 ? "Well done, you passed." : "Review and try again.");
+  };
+});
+
+/* matching game */
+all(".match").forEach(game => {
+  all(".meanings button", game).sort(() => Math.random() - 0.5).forEach(b => b.parentElement.append(b));
+  let picked = null;
+  const msg = game.querySelector(".result");
+  all(".terms button", game).forEach(t => t.onclick = () => {
+    all(".terms button", game).forEach(x => x.classList.remove("picked"));
+    picked = t; t.classList.add("picked");
+  });
+  /* drag and drop works too */
+  all(".terms button", game).forEach(t => { t.draggable = true; t.ondragstart = e => { e.dataTransfer.setData("text", ""); t.click(); }; });
+  all(".meanings button", game).forEach(m => { m.ondragover = e => e.preventDefault(); m.ondrop = e => { e.preventDefault(); m.click(); }; });
+  all(".meanings button", game).forEach(m => m.onclick = () => {
+    if (!picked) { msg.textContent = "Select a term first."; return; }
+    if (picked.dataset.pair !== m.dataset.pair) { msg.textContent = "Try again."; return; }
+    [picked, m].forEach(x => { x.classList.remove("picked"); x.classList.add("done"); x.disabled = true; });
+    picked = null;
+    const left = all(".terms button:not(.done)", game).length;
+    msg.textContent = left ? "Correct!" : "All matched. Great work!";
+  });
+});
+
+/* simple form */
+all("form.simple").forEach(f => f.onsubmit = e => {
+  e.preventDefault();
+  f.querySelector("[role=status]").textContent = "Thank you. Your answer was received.";
+});
+/* ===== PARTS SHELF code. Each part only runs if you pasted it. ===== */
+all(".tabs").forEach(box => {
+  const buttons = all(".tabbar button", box), panels = all(".panel", box);
+  const show = n => {
+    panels.forEach((p, i) => p.hidden = i !== n);
+    buttons.forEach((b, i) => { b.classList.toggle("outline", i !== n); b.setAttribute("aria-pressed", i === n); });
+  };
+  buttons.forEach((b, i) => b.onclick = () => show(i));
+  show(0);
+});
+
+all(".flip").forEach(c => c.onclick = () => c.classList.toggle("turned"));
+all(".open-pop").forEach(b => b.onclick = () => b.nextElementSibling.showModal());
+
+all(".order").forEach(list => {
+  const section = list.closest("section"), msg = section.querySelector(".result");
+  const items = all("li", list);
+  items.forEach((li, i) => {
+    li.dataset.pos = i;
+    li.innerHTML = `<span>${li.innerHTML}</span><button type="button" class="btn outline" aria-label="Move up">↑</button><button type="button" class="btn outline" aria-label="Move down">↓</button>`;
+    const [up, down] = all("button", li);
+    up.onclick = () => li.previousElementSibling && list.insertBefore(li, li.previousElementSibling);
+    down.onclick = () => li.nextElementSibling && list.insertBefore(li.nextElementSibling, li);
+  });
+  mixed([...items]).forEach(li => list.append(li));
+  if (all("li", list).every((li, i) => li.dataset.pos == i)) list.append(list.firstElementChild);
+  section.querySelector(".check-order").onclick = () => {
+    let right = 0;
+    all("li", list).forEach((li, i) => {
+      const ok = li.dataset.pos == i;
+      right += ok;
+      li.className = ok ? "right" : "wrong";
+    });
+    msg.textContent = `${right} of ${items.length} in the right place.`;
+  };
+});
+
+all(".memory").forEach(board => {
+  const msg = board.closest("section").querySelector(".result");
+  let open = [], moves = 0;
+  mixed(all("[data-pair]", board)).forEach(card => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "?";
+    b.onclick = () => {
+      if (b.className) return;
+      if (open.length === 2) { open.forEach(x => { x.className = ""; x.textContent = "?"; }); open = []; }
+      b.className = "up"; b.textContent = card.textContent; open.push(b);
+      if (open.length < 2) return;
+      moves++;
+      if (open[0].dataset.pair === open[1].dataset.pair) { open.forEach(x => x.className = "found"); open = []; }
+      const done = !all("button:not(.found)", board).length;
+      msg.textContent = done ? `All pairs found in ${moves} moves.` : `Moves: ${moves}`;
+    };
+    b.dataset.pair = card.dataset.pair;
+    card.replaceWith(b);
+    board.append(b);
+  });
+});
+
+all(".timer").forEach(box => {
+  const face = box.querySelector(".clock"), msg = box.querySelector(".result");
+  const seconds = Number(box.dataset.seconds);
+  const show = s => face.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  let id;
+  show(seconds);
+  box.querySelector("button").onclick = () => {
+    clearInterval(id);
+    let left = seconds;
+    show(left); msg.textContent = "";
+    id = setInterval(() => { show(--left); if (left <= 0) { clearInterval(id); msg.textContent = "Time is up."; } }, 1000);
+  };
+});
+
+all(".todo").forEach(box => {
+  const boxes = all("input[type=checkbox]", box), bar = box.querySelector("progress"), msg = box.querySelector(".result");
+  const update = () => {
+    const n = boxes.filter(b => b.checked).length;
+    bar.max = boxes.length; bar.value = n;
+    msg.textContent = `${n} of ${boxes.length} done`;
+  };
+  box.onchange = update;
+  update();
+});
+</script>
+</body>
+</html>
+<!--
+######################################################################
+NOTES  (theory cheat sheet)        Delete this comment from answer.html
+######################################################################
+
+THE QUESTION ASKS FOR...          USE
+  video lesson + quiz             blocks 1, 2, 3, 6, 7
+  landing page / home page        blocks 1, 4
+  course with chapters            shelf: side menu, tabs
+  chunking / less cognitive load  block 5, shelf: tabs
+  recall / repetition             shelf: flashcards, memory game
+  educational game                block 8, shelf: memory game, timer
+  drag and drop                   block 8
+  sequence / process              shelf: order the steps, animation
+  spatial contiguity              block 3, shelf: labelled picture
+  login / register / survey       block 9, shelf: register
+  motivation / reinforcement      shelf: checklist, certificate
+  pictures / media                shelf: gallery, video and audio
+  no JavaScript                   see IF JAVASCRIPT IS NOT ALLOWED
+
+HOW TO ANSWER "which theory did you use and why?"
+  Theory name -> who -> what it says in one line -> where it is on my page.
+  Example: "I used scaffolding (Vygotsky). Learners get support inside
+  their ZPD, which is slowly removed. My page gives objectives and key
+  words first, and hints become fewer in the quiz."
+
+READY SENTENCES FOR THIS TEMPLATE
+  Visual hierarchy   The biggest text and most space guide the eye first.
+  Spatial contiguity Notes sit beside the video, so no searching.
+  Temporal contiguity Each note lights up when the video explains it.
+  Consistency        One colour set and one button style everywhere.
+  Accessibility      High contrast, big buttons, labels, text size, CC.
+  Pre-scaffolding    Objectives, key words, prior knowledge question.
+  Post-scaffolding   Summary table, memory trick, reflection.
+  Feedback           Instant reason for every answer (reinforcement).
+  Bloom              Quiz uses Remember, Understand and Apply.
+
+----------------------------------------------------------------------
+Ch1  INSTRUCTIONAL DESIGN
+----------------------------------------------------------------------
+1.1 ID = turning learning theory into plans for materials, activities,
+    resources and evaluation. Goal: effective, efficient, appealing.
+1.2 ADDIE
+    Analysis        needs, learners, goals, limits
+    Design          objectives, content, order, media, assessment
+    Development     build and test
+    Implementation  deliver and improve
+    Evaluation      formative (during), summative (end)
+
+----------------------------------------------------------------------
+Ch2  NEEDS ASSESSMENT
+----------------------------------------------------------------------
+2.1 Finds the GAP between now and the wanted state.
+2.2 When: a problem, something new to learn, re-checking a system.
+2.3 Data: interview, questionnaire, observation, documents, subject
+    expert, focus group.
+2.4 Output: report with audience, priority needs, recommendations.
+
+----------------------------------------------------------------------
+Ch3  LEARNING CONTEXT
+----------------------------------------------------------------------
+3.1 Assessment finds the gap. Analysis finds WHY it exists.
+3.2 Context: physical, social, culture, mental state, technology.
+3.3 Tessmer and Richey:
+    Orienting      learner goals, usefulness, accountability
+    Instructional  facilities, setting, schedule
+    Transfer       where the skill is used later
+
+----------------------------------------------------------------------
+Ch4  LEARNERS
+----------------------------------------------------------------------
+4.1 Similar: senses, information processing, learning types, growth.
+    Different: aptitude, cognitive style, personality, culture, gender,
+    development state, prior learning.
+4.2 Gardner: logical, linguistic, interpersonal, intrapersonal, musical,
+    visual-spatial, bodily, naturalist, existential.
+4.3 Hearing: captions. Vision: alt text, zoom, not colour alone.
+    Movement: keyboard. Slow internet: small files. Processing: chunks.
+    UDL = design for everyone from the start.
+
+----------------------------------------------------------------------
+Ch5  LEARNING TASK
+----------------------------------------------------------------------
+5.1 Domains: cognitive (think), affective (feel), psychomotor (do).
+5.2 Bloom (2001), low to high
+    Remember    name, list, match
+    Understand  explain, summarise, classify
+    Apply       solve, use
+    Analyze     compare, organise
+    Evaluate    judge, justify
+    Create      design, build
+5.3 Gagne outcomes: intellectual skills, cognitive strategy, verbal
+    information, attitude, motor skills.
+5.4 Task analysis: prerequisites -> how it is learned -> write steps ->
+    check with experts.
+5.5 Objective = behaviour + condition + standard.
+    "Given a paragraph, underline at least 90% of the verbs."
+
+----------------------------------------------------------------------
+Ch6  INSTRUCTIONAL STRATEGY
+----------------------------------------------------------------------
+6.1 Supplantive: HIGH scaffolding, instruction gives support (beginners)
+    Generative:  LOW scaffolding, learner builds it (advanced)
+    Shared:      support fades as the learner improves
+6.2 Lesson: introduction, body, conclusion, assessment.
+    Strategies: organizational, delivery, management.
+6.3 Gagne's 9 events
+    1 gain attention      2 state objectives   3 recall prior knowledge
+    4 present content     5 guide              6 practise
+    7 give feedback       8 assess             9 retain and transfer
+6.4 Reduce cognitive load
+    Off-loading (use narration), Segmenting (small parts), Pretraining
+    (key words first), Weeding (remove extras), Signaling (highlight),
+    Aligning (words next to picture = SPATIAL), Eliminating redundancy,
+    Synchronizing (sound with picture = TEMPORAL), Individualizing.
+
+----------------------------------------------------------------------
+Ch7  THEORIES ON ID
+----------------------------------------------------------------------
+7.1 Theory explains. Principle is a practical guideline from theory.
+7.2 Foundations: communication, systems, learning, developmental,
+    instructional theory.
+7.3 Communication: source -> medium -> receiver -> feedback.
+    Noise = distraction.
+7.4 Systems: connected parts work together for one goal (orchestra).
+7.5 Behaviorism (Pavlov, Skinner): learning = observable behaviour.
+    Classical: signal linked to a natural response (bell, food).
+    Operant: consequences shape behaviour.
+    Reinforcement (positive adds good, negative removes bad) INCREASES.
+    Punishment DECREASES.
+    Design: practice, repetition, feedback, rewards.
+7.6 Cognitivism: learning = mental processing.
+    Sensory memory -> working memory (small, short) -> long-term
+    memory (permanent, unlimited).
+    Design: objectives, prior knowledge, chunking, cues, rehearsal.
+7.7 Constructivism: learners build their own meaning.
+    Design: prior knowledge, real tasks, activity, discussion,
+    scaffolding, reflection, many resources, critical thinking.
+7.8 Others: connectivism, humanism, social learning, experiential,
+    andragogy (adult learning).
+7.9 Piaget: DEVELOPMENT before LEARNING
+    Sensorimotor 0-2, Preoperational 2-7, Concrete 7-11, Formal 11+
+7.10 Vygotsky: LEARNING before DEVELOPMENT
+    ZPD = gap between alone and with help. MKO = more knowing other.
+    Scaffolding = help that is slowly removed. Social interaction,
+    private speech, culture.
+7.11 Also: Erikson (psychosocial), Kohlberg (moral), Bandura (social
+    learning).
+7.12 ID models: ADDIE, Dick and Carey, Gagne, Merrill, ASSURE, ARCS.
+    Choose by objectives, learners, resources.
+
+----------------------------------------------------------------------
+Ch8  MEDIA SPECIFICATION
+----------------------------------------------------------------------
+8.1 Media: text, audio, graphics, video, animation.
+8.2 Steps: look and feel -> interface -> interaction and feedback ->
+    video and audio -> text -> graphics and animation.
+8.3 Interface: simple, white space, consistent screen and navigation.
+    Theme fits the real job. Animation must not distract.
+8.4 Content: review first, clear words, examples, let learners succeed.
+
+----------------------------------------------------------------------
+Ch9  ASSESSMENT AND EVALUATION
+----------------------------------------------------------------------
+9.1 Assessment: measure to improve (formative).
+    Evaluation: judge final value (summative).
+9.2 Norm-referenced: compare people. Criterion-referenced: compare
+    with a standard (our quiz: 80% to pass).
+9.3 Entry skills test, pre-assessment, post-assessment.
+
+######################################################################
+CODE HELP
+######################################################################
+Row:      display:flex; gap:1rem; justify-content:space-between;
+          align-items:center; flex-wrap:wrap;
+Columns:  display:grid; grid-template-columns:1fr 1fr; gap:1rem;
+Centre:   display:grid; place-items:center;
+Spacing:  margin = outside, padding = inside.   margin:0 auto = centre
+Position: parent position:relative; child position:absolute; top:10px;
+Phone:    @media (max-width:700px) { .two { grid-template-columns:1fr; } }
+Image:    <img src="a.jpg" alt="what it shows">
+Link:     <a href="page2.html">  or  <a href="#quiz">
+Video:    <video controls src="clip.mp4"></video>
+Audio:    <audio controls src="voice.mp3"></audio>
+CSS file: <link rel="stylesheet" href="style.css">
+Move:     @keyframes go { to { transform:translateX(200px); } }
+          .x { animation: go 2s infinite alternate; }
+
+IF JAVASCRIPT IS NOT ALLOWED (quiz feedback using CSS only)
+  HTML:  <fieldset><label><input type="radio" name="a" class="yes"> A</label>
+         <label><input type="radio" name="a" class="no"> B</label>
+         <p class="ok">Correct</p><p class="bad">Wrong</p></fieldset>
+  CSS:   .ok, .bad { display:none; }
+         fieldset:has(.yes:checked) .ok { display:block; }
+         fieldset:has(.no:checked) .bad { display:block; }
+  Score: body { counter-reset:s; }  .yes:checked { counter-increment:s; }
+         .total::after { content: counter(s); }
+         <p class="total">Score: </p>   (put it AFTER the questions)
+
+PROBLEMS
+  Video error 153       open with Live Server, not by double-click
+  CSS not working       missing } or ;   or class name spelled differently
+  Buttons not working   Cmd+Option+J in Chrome, read the red line
+  Old page showing      Cmd+Shift+R
+  Undo Cmd+Z   Save Cmd+S   Find Cmd+F
+
+BEFORE YOU SUBMIT
+  [ ] name and ID in footer        [ ] NOTES comment deleted
+  [ ] unused blocks deleted        [ ] quiz tested all right, all wrong
+  [ ] PARTS SHELF deleted          [ ] Cmd+F "OSI": no leftovers
+  [ ] narrow window looks fine     [ ] Drive link set to anyone can view
+-->

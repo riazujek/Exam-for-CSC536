@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<!--
+HOW TO USE (blank reference skeleton, no web experience needed)
+
+A. START
+  1. Make a folder. Put this file in it and name the copy index.html.
+  2. VS Code > File > Open Folder. Right-click index.html > Open with
+     Live Server. Do NOT double-click the file (video will not play).
+  3. Edit, press Cmd+S, look at the browser. Cmd+Z undoes.
+
+B. HOW TO READ THE CODE
+  <p>text</p>          opening tag, content, closing tag
+  class="btn"          gives it a style from <style>
+  id="quiz"            a name; href="#quiz" jumps to it
+  <style>  = looks      <body> = content      <script> = behaviour
+  Change text BETWEEN > and <. Leave the tags alone.
+
+C. FILL IN, TOP TO BOTTOM (read the exam question first)
+  1. All lorem ipsum: title, menu, headings, text.
+  2. Objectives: "You will be able to name / explain / use ..."
+  3. Video: on youtube.com/watch?v=abc123XYZ_0 the ID is the 11
+     characters after v=. Replace BOTH places that say VIDEO_ID_00.
+     If it says "unavailable", pick another video.
+  4. Notes: data-time is SECONDS. 2:30 in the video = 150.
+  5. Quiz: follow the QUIZ comment. 5 questions from the video.
+     Write the skill on each: Remember / Understand / Apply.
+  6. Footer: your name and student ID.
+
+D. TEST BEFORE SUBMITTING
+  [ ] video plays, notes light up     [ ] all right answers = 5 / 5
+  [ ] all wrong answers = 0 / 5       [ ] no lorem ipsum left (Cmd+F)
+  [ ] narrow window looks fine        [ ] SKELETON LABELS line deleted
+
+E. IF SOMETHING BREAKS
+  Cmd+Z until it works. Usual causes: a missing < > or " , or half a
+  block deleted. Errors show with Cmd+Option+J in Chrome.
+
+THEORY NOTES are at the bottom: Cmd+F "THEORY NOTES START".
+
+F. EXTRA PARTS for other tasks. Cmd+F "P6:" (for example), copy from
+   <section to </section>, paste just before </main>. It works at once.
+   One copy of each part per page. To SEE them all: add #all to the end
+   of the address in the browser, then reload.
+  P1  SIDE MENU (chapters)
+  P2  CARDS (topics, landing page, features)
+  P3  ACCORDION (chunks, steps, FAQ)
+  P4  TABLE
+  P5  TABS (1st button shows 1st panel)
+  P6  SLIDESHOW with Back / Next
+  P7  FLASHCARDS (click to flip)
+  P8  MATCHING GAME, click or drag (same data-pair = correct)
+  P9  PUT IN ORDER (write in the CORRECT order, they get mixed)
+  P10  MEMORY GAME (same data-pair = a pair)
+  P11  COUNTDOWN TIMER (change data-seconds)
+  P12  CHECKLIST + PROGRESS BAR
+  P13  POP-UP (instructions)
+  P14  FORM (register, login, feedback, survey)
+  P15  SWIPE GALLERY (swap each div for img)
+  P16  PICTURE WITH LABELS (spatial contiguity)
+  P17  ANIMATION (CSS only)
+  P18  OWN VIDEO / AUDIO FILES
+  P19  TEXT SIZE + DARK MODE (accessibility)
+  P20  CERTIFICATE (prints only this block)
+
+G. SMALL PIECES (paste inside a <div class="wrap">)
+  Picture:   <img src="photo.jpg" alt="lorem" width="400">
+  Link:      <a href="#quiz">lorem</a>
+  List:      <ul><li>lorem</li><li>ipsum</li></ul>
+  Show/hide: <details><summary>lorem</summary>ipsum</details>
+  Columns:   <div class="two"><div>lorem</div><div>ipsum</div></div>
+  Cards:     <div class="two"><div class="box">lorem</div>
+             <div class="box">ipsum</div></div>
+  Table:     <table><tr><th>lorem</th></tr><tr><td>ipsum</td></tr></table>
+  Form:      <label>Lorem <input type="text"></label>
+             <button type="button" class="btn">Ipsum</button>
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Lorem Ipsum</title> <!-- browser tab title -->
+<style>
+/* THEME: change colours here */
+:root { --main: #444; --dark: #222; --soft: #eee; --ink: #111; --mark: #ffdf80; }
+/* other colours: --main:#1d4f91; --dark:#12335f; --soft:#ebf1f8; */
+
+/* SKELETON LABELS (delete this line when finished) */ section{border:2px dashed #999} section::before{content:"[ " attr(id) " goes here ]";display:block;text-align:center;color:#555}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; font-family: Arial, sans-serif; font-size: 18px; line-height: 1.6; color: var(--ink); background: #fff; }
+.wrap { width: min(1000px, 100% - 2rem); margin: 0 auto; }
+section { padding: 3rem 0; }
+h1 { font-size: 3rem; line-height: 1.2; }
+
+/* menu */
+nav { position: sticky; top: 0; background: var(--dark); }
+nav a { display: inline-block; padding: 0.8rem 1rem; color: #fff; text-decoration: none; }
+
+/* one button style */
+.btn { display: inline-block; min-height: 48px; padding: 0.6rem 1.3rem; font: inherit; font-weight: bold; color: #fff; background: var(--main); border: 0; border-radius: 8px; cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--dark); }
+
+/* boxes and columns */
+.box, fieldset { background: var(--soft); border: 0; border-radius: 8px; padding: 1.2rem; margin: 0 0 1rem; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* video + notes */
+.video { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+.notes button { display: block; width: 100%; min-height: 48px; margin-bottom: 0.5rem; padding: 0.5rem 1rem; text-align: left; font: inherit; color: var(--ink); background: var(--soft); border: 2px solid transparent; border-radius: 8px; cursor: pointer; }
+.notes button.now { background: var(--mark); border-color: var(--ink); }
+
+/* quiz */
+legend { float: left; width: 100%; font-weight: bold; }
+legend + * { clear: both; }
+fieldset label { display: block; padding: 0.3rem 0; }
+input[type=text], select, textarea { min-height: 44px; padding: 0.4rem; font: inherit; max-width: 100%; }
+textarea { width: 100%; min-height: 100px; }
+
+/* ===== styles for the EXTRA PARTS (no need to edit) ===== */
+:root { --accent: var(--main); --line: #bbb; }
+.btn.outline { color: var(--main); background: #fff; border: 2px solid var(--main); }
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.card { background: var(--soft); border-radius: 8px; padding: 1.2rem; }
+details { border: 2px solid var(--line); border-radius: 8px; padding: 0.7rem 1rem; margin-bottom: 0.6rem; background: #fff; }
+summary { font-weight: bold; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.6rem; text-align: left; border-bottom: 1px solid var(--line); }
+th { color: #fff; background: var(--main); }
+input[type=email], input[type=password], input[type=number], input[type=date] { min-height: 44px; padding: 0.4rem; font: inherit; max-width: 100%; }
+.result { font-weight: bold; }
+.show { display: none; } .show.on { display: block; }
+body.dark { color: #f2f2f2; background: #151515; }
+body.dark .box, body.dark fieldset, body.dark .card, body.dark details, body.dark .notes button:not(.now) { background: #2a2a2a; color: #f2f2f2; }
+body.dark .hero, body.dark a:not(.btn) { color: #9ecbff; }
+/* matching game */
+.match button { display: block; width: 100%; min-height: 52px; margin-bottom: 0.6rem; padding: 0.5rem 1rem; font: inherit; color: var(--ink); text-align: left; cursor: pointer; background: #fff; border: 2px solid var(--accent); border-radius: 10px; }
+.match button.picked { background: var(--mark); }
+.match button.done { background: var(--soft); border-color: #17663a; opacity: 0.7; }
+
+.layout { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; }
+.layout aside a { display: block; padding: 0.6rem; }
+.tabbar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.flip { min-height: 150px; padding: 1rem; font: inherit; cursor: pointer; color: #fff; background: var(--accent); border: 2px solid var(--accent); border-radius: 10px; }
+.flip .back, .flip.turned .front { display: none; }
+.flip.turned { background: var(--soft); color: var(--ink); }
+.flip.turned .back { display: block; }
+.order { max-width: 36rem; padding: 0; list-style: none; }
+.order li { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; padding: 0.5rem 0.8rem; background: var(--soft); border: 2px solid transparent; border-radius: 10px; }
+.order li span { flex: 1; }
+.order li.right { border-color: #17663a; }
+.order li.wrong { border-color: #a3261b; }
+.slides { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
+.slides figure { flex: 0 0 min(380px, 85%); margin: 0; scroll-snap-align: start; }
+.picture { height: 220px; display: grid; place-items: center; background: var(--soft); border-radius: 10px; }
+.labelled { position: relative; max-width: 640px; aspect-ratio: 16 / 9; background: var(--soft); border-radius: 10px; }
+.pin { position: absolute; padding: 0.2rem 0.7rem; font-weight: 700; background: var(--mark); border-radius: 99px; }
+dialog { max-width: 460px; padding: 1.5rem; border: 0; border-radius: 10px; }
+dialog::backdrop { background: rgba(6, 71, 57, 0.75); }
+.clock { font-size: 3rem; font-weight: 800; margin: 0; }
+progress { width: 100%; max-width: 30rem; height: 20px; accent-color: var(--accent); }
+.todo label { display: block; padding: 0.4rem 0; }
+.memory { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.6rem; max-width: 640px; }
+.memory button { min-height: 90px; font: inherit; font-weight: 700; cursor: pointer; color: #fff; background: var(--accent); border: 2px solid var(--accent); border-radius: 10px; }
+.memory button.up { background: var(--soft); color: var(--ink); }
+.memory button.found { background: var(--mark); color: var(--ink); }
+.track { position: relative; display: flex; justify-content: space-between; max-width: 640px; padding: 2rem 0; }
+.node { position: relative; z-index: 2; padding: 0.7rem 1rem; font-weight: 700; color: #fff; background: var(--accent); border-radius: 10px; }
+.dot { position: absolute; top: calc(50% - 12px); left: 0; width: 24px; height: 24px; background: var(--mark); border: 2px solid var(--ink); border-radius: 50%; animation: travel 4s infinite; }
+@keyframes travel { to { left: calc(100% - 24px); } }
+.certificate .box { max-width: 640px; text-align: center; border: 6px double var(--accent); }
+@media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+@media print { header, footer, .skip, section:not(.certificate) { display: none; } }
+
+footer { background: var(--dark); color: #fff; padding: 1rem 0; }
+@media (max-width: 700px) { .two { grid-template-columns: 1fr; } h1 { font-size: 2.2rem; } }
+</style>
+</head>
+<body>
+
+<!-- ===== MENU: one link per section ===== -->
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="#home">Lorem</a>
+    <a href="#before">Ipsum</a>
+    <a href="#watch">Dolor</a>
+    <a href="#after">Sit</a>
+    <a href="#quiz">Amet</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===== HERO: topic title, one sentence, start button ===== -->
+<section id="home">
+  <div class="wrap">
+    <h1>Lorem ipsum dolor sit amet</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <a class="btn" href="#before">Lorem ipsum</a>
+  </div>
+</section>
+
+<!-- ===== BEFORE VIDEO: objectives, key words, prior knowledge ===== -->
+<section id="before">
+  <div class="wrap">
+    <h2>Lorem ipsum</h2>
+    <div class="two">
+      <div class="box">
+        <h3>Lorem objectives</h3> <!-- what learners will be able to do -->
+        <ul>
+          <li>Lorem ipsum dolor sit amet.</li>
+          <li>Consectetur adipiscing elit.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Lorem key words</h3> <!-- words to know first -->
+        <p><b>Lorem:</b> ipsum dolor sit amet.</p>
+        <p><b>Ipsum:</b> consectetur adipiscing elit.</p>
+      </div>
+    </div>
+    <label for="prior">Lorem ipsum dolor sit amet?</label> <!-- "what do you already know?" -->
+    <textarea id="prior"></textarea>
+  </div>
+</section>
+
+<!-- ===== VIDEO + NOTES ===== -->
+<section id="watch">
+  <div class="wrap">
+    <h2>Lorem ipsum</h2>
+    <div class="two">
+      <!-- replace VIDEO_ID_00 with the 11 characters after "v=" -->
+      <div>
+      <iframe id="player" class="video" title="Lorem ipsum video"
+        src="https://www.youtube.com/embed/VIDEO_ID_00?enablejsapi=1"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <!-- backup link if the video does not load: same ID here -->
+      <p><a href="https://www.youtube.com/watch?v=VIDEO_ID_00" target="_blank">Watch on YouTube</a></p>
+      </div>
+      <!-- data-time = seconds in the video where this note belongs -->
+      <div class="notes">
+        <button type="button" data-time="0">Lorem ipsum dolor</button>
+        <button type="button" data-time="60">Sit amet consectetur</button>
+        <button type="button" data-time="120">Adipiscing elit sed</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AFTER VIDEO: summary and reflection ===== -->
+<section id="after">
+  <div class="wrap">
+    <h2>Lorem ipsum</h2>
+    <div class="box">
+      <ul> <!-- main points -->
+        <li>Lorem ipsum dolor sit amet.</li>
+        <li>Consectetur adipiscing elit.</li>
+      </ul>
+    </div>
+    <label for="reflect">Lorem ipsum dolor sit amet?</label> <!-- reflection question -->
+    <textarea id="reflect"></textarea>
+  </div>
+</section>
+
+<!-- ===== QUIZ =====
+  data-correct  = put on the right option (move it)
+  data-answer   = the right dropdown choice or typed word
+  data-why      = feedback shown after checking
+  Radio buttons in one question share one name (q1, q2...).
+  New question: copy a whole <fieldset>, give it a new name (q6).
+  Dropdown: data-answer must be spelled like one of its <option>s. -->
+<section id="quiz">
+  <div class="wrap">
+    <h2>Lorem quiz</h2>
+    <form id="quizForm">
+
+      <!-- Q1 multiple choice -->
+      <fieldset data-why="Lorem ipsum dolor sit amet.">
+        <legend>1. Lorem ipsum dolor?</legend>
+        <p>Skill: Lorem</p> <!-- Bloom level -->
+        <label><input type="radio" name="q1" required data-correct> Lorem</label>
+        <label><input type="radio" name="q1"> Ipsum</label>
+        <label><input type="radio" name="q1"> Dolor</label>
+      </fieldset>
+
+      <!-- Q2 true or false -->
+      <fieldset data-why="Lorem ipsum dolor sit amet.">
+        <legend>2. Lorem ipsum dolor sit amet.</legend>
+        <p>Skill: Lorem</p>
+        <label><input type="radio" name="q2" required data-correct> True</label>
+        <label><input type="radio" name="q2"> False</label>
+      </fieldset>
+
+      <!-- Q3 matching -->
+      <fieldset data-why="Lorem ipsum dolor sit amet.">
+        <legend>3. Lorem ipsum matching.</legend>
+        <p>Skill: Lorem</p>
+        <label>Lorem <select required data-answer="Dolor"><option value="">Choose</option><option>Dolor</option><option>Amet</option></select></label>
+        <label>Ipsum <select required data-answer="Amet"><option value="">Choose</option><option>Dolor</option><option>Amet</option></select></label>
+      </fieldset>
+
+      <!-- Q4 type the answer (answer in small letters) -->
+      <fieldset data-why="Lorem ipsum dolor sit amet.">
+        <legend>4. Lorem ipsum dolor?</legend>
+        <p>Skill: Lorem</p>
+        <input type="text" required aria-label="Your answer" data-answer="lorem">
+      </fieldset>
+
+      <!-- Q5 multiple choice (scenario) -->
+      <fieldset data-why="Lorem ipsum dolor sit amet.">
+        <legend>5. Lorem ipsum scenario?</legend>
+        <p>Skill: Lorem</p>
+        <label><input type="radio" name="q5" required data-correct> Lorem</label>
+        <label><input type="radio" name="q5"> Ipsum</label>
+        <label><input type="radio" name="q5"> Dolor</label>
+      </fieldset>
+
+      <button class="btn">Check answers</button>
+      <button class="btn" type="reset">Try again</button>
+      <h3 id="score" role="status"></h3>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Name (Student ID)</div></footer>
+
+<!-- ===== EXTRA PARTS: hidden until you paste one (see list at the top) ===== -->
+<template id="shelf">
+
+<!-- P1: SIDE MENU (chapters) -->
+<section id="course">
+  <div class="wrap">
+    <div class="layout">
+      <aside class="box"><a href="#c1">Lorem 1</a><a href="#c2">Lorem 2</a></aside>
+      <div><h2 id="c1">Lorem 1</h2><p>Lorem ipsum dolor sit amet.</p><h2 id="c2">Lorem 2</h2><p>Lorem ipsum dolor sit amet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- P2: CARDS (topics, landing page, features) -->
+<section id="cardrow">
+  <div class="wrap">
+    <h2>Lorem ipsum</h2>
+    <div class="three">
+      <article class="card"><!-- <img src="photo.jpg" alt="lorem"> --><h3>Lorem</h3><p>Lorem ipsum dolor sit amet.</p><a class="btn" href="#">Lorem</a></article>
+      <article class="card"><h3>Ipsum</h3><p>Lorem ipsum dolor sit amet.</p><a class="btn" href="#">Ipsum</a></article>
+      <article class="card"><h3>Dolor</h3><p>Lorem ipsum dolor sit amet.</p><a class="btn" href="#">Dolor</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- P3: ACCORDION (chunks, steps, FAQ) -->
+<section id="accordion">
+  <div class="wrap">
+    <details open><summary>Lorem 1</summary><p>Lorem ipsum dolor sit amet.</p></details>
+    <details><summary>Lorem 2</summary><p>Lorem ipsum dolor sit amet.</p></details>
+  </div>
+</section>
+
+<!-- P4: TABLE -->
+<section id="tablepart">
+  <div class="wrap">
+    <table>
+      <tr><th>Lorem</th><th>Ipsum</th></tr>
+      <tr><td>Dolor</td><td>Sit</td></tr>
+      <tr><td>Amet</td><td>Elit</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- P5: TABS (1st button shows 1st panel) -->
+<section id="tabbed">
+  <div class="wrap">
+    <div class="tabs">
+      <div class="tabbar"><button type="button" class="btn">Lorem</button> <button type="button" class="btn">Ipsum</button></div>
+      <div class="panel box"><p>1. Lorem ipsum dolor sit amet.</p></div>
+      <div class="panel box"><p>2. Lorem ipsum dolor sit amet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- P6: SLIDESHOW with Back / Next -->
+<section id="slideshow">
+  <div class="wrap">
+    <div class="deck">
+      <div class="show box"><h3>Slide 1</h3><p>Lorem ipsum dolor sit amet.</p></div>
+      <div class="show box"><h3>Slide 2</h3><p>Lorem ipsum dolor sit amet.</p></div>
+      <div class="show box"><h3>Slide 3</h3><p>Lorem ipsum dolor sit amet.</p></div>
+      <button type="button" class="btn back">Back</button> <button type="button" class="btn next">Next</button>
+    </div>
+  </div>
+</section>
+
+<!-- P7: FLASHCARDS (click to flip) -->
+<section id="flashcards">
+  <div class="wrap">
+    <div class="three">
+      <button type="button" class="flip"><span class="front">Lorem</span><span class="back">Ipsum dolor</span></button>
+      <button type="button" class="flip"><span class="front">Sit</span><span class="back">Amet elit</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- P8: MATCHING GAME, click or drag (same data-pair = correct) -->
+<section id="game">
+  <div class="wrap">
+    <div class="match">
+      <div class="two">
+        <div class="terms">
+          <button type="button" data-pair="1">Lorem 1</button>
+          <button type="button" data-pair="2">Lorem 2</button>
+          <button type="button" data-pair="3">Lorem 3</button>
+        </div>
+        <div class="meanings">
+          <button type="button" data-pair="1">Ipsum 1</button>
+          <button type="button" data-pair="2">Ipsum 2</button>
+          <button type="button" data-pair="3">Ipsum 3</button>
+        </div>
+      </div>
+      <p class="result" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<!-- P9: PUT IN ORDER (write in the CORRECT order, they get mixed) -->
+<section id="ordering">
+  <div class="wrap">
+    <ol class="order">
+      <li>Lorem 1</li>
+      <li>Lorem 2</li>
+      <li>Lorem 3</li>
+      <li>Lorem 4</li>
+    </ol>
+    <button type="button" class="btn check-order">Check the order</button>
+    <p class="result" role="status"></p>
+  </div>
+</section>
+
+<!-- P10: MEMORY GAME (same data-pair = a pair) -->
+<section id="memorygame">
+  <div class="wrap">
+    <div class="memory">
+      <p data-pair="1">Lorem</p><p data-pair="1">Ipsum</p>
+      <p data-pair="2">Dolor</p><p data-pair="2">Sit</p>
+      <p data-pair="3">Amet</p><p data-pair="3">Elit</p>
+    </div>
+    <p class="result" role="status"></p>
+  </div>
+</section>
+
+<!-- P11: COUNTDOWN TIMER (change data-seconds) -->
+<section id="countdown">
+  <div class="wrap">
+    <div class="timer" data-seconds="60">
+      <p class="clock"></p>
+      <button type="button" class="btn">Start timer</button>
+      <p class="result" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<!-- P12: CHECKLIST + PROGRESS BAR -->
+<section id="progress">
+  <div class="wrap">
+    <div class="todo">
+      <progress value="0" max="1"></progress>
+      <p class="result" role="status"></p>
+      <label><input type="checkbox"> Lorem ipsum</label>
+      <label><input type="checkbox"> Dolor sit amet</label>
+    </div>
+  </div>
+</section>
+
+<!-- P13: POP-UP (instructions) -->
+<section id="popup">
+  <div class="wrap">
+    <button type="button" class="btn open-pop">Lorem</button>
+    <dialog>
+      <h3>Lorem ipsum</h3><p>Lorem ipsum dolor sit amet.</p>
+      <form method="dialog"><button class="btn">Close</button></form>
+    </dialog>
+  </div>
+</section>
+
+<!-- P14: FORM (register, login, feedback, survey) -->
+<section id="formpart">
+  <div class="wrap">
+    <form class="simple">
+      <p><label>Lorem name<br><input type="text" required minlength="3"></label></p>
+      <p><label>Email<br><input type="email" required></label></p>
+      <p><label>Password<br><input type="password" minlength="8"></label></p>
+      <p><label>Number<br><input type="number" min="1" max="100"></label></p>
+      <p><label>Date<br><input type="date"></label></p>
+      <p><label>Choose<br><select required><option value="">Choose</option><option>Lorem</option><option>Ipsum</option></select></label></p>
+      <p><label><input type="radio" name="pick"> Lorem</label> <label><input type="radio" name="pick"> Ipsum</label></p>
+      <p><label><input type="checkbox"> Dolor sit</label></p>
+      <p><label>Rate <input type="range" min="1" max="5"></label></p>
+      <p><label>Comment<br><textarea></textarea></label></p>
+      <button class="btn">Send</button>
+      <p role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- P15: SWIPE GALLERY (swap each div for img) -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="slides" tabindex="0">
+      <figure><div class="picture">Picture 1</div><figcaption>Lorem ipsum.</figcaption></figure>
+      <figure><div class="picture">Picture 2</div><figcaption>Lorem ipsum.</figcaption></figure>
+      <figure><div class="picture">Picture 3</div><figcaption>Lorem ipsum.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- P16: PICTURE WITH LABELS (spatial contiguity) -->
+<section id="diagram">
+  <div class="wrap">
+    <div class="labelled">
+      <!-- <img src="picture.png" alt="lorem"> -->
+      <span class="pin" style="left:10%; top:40%">Lorem</span>
+      <span class="pin" style="left:45%; top:20%">Ipsum</span>
+      <span class="pin" style="left:70%; top:65%">Dolor</span>
+    </div>
+  </div>
+</section>
+
+<!-- P17: ANIMATION (CSS only) -->
+<section id="motion">
+  <div class="wrap">
+    <div class="track">
+      <span class="node">Lorem</span><span class="node">Ipsum</span><span class="node">Dolor</span><span class="dot"></span>
+    </div>
+  </div>
+</section>
+
+<!-- P18: OWN VIDEO / AUDIO FILES -->
+<section id="media">
+  <div class="wrap">
+    <video controls width="640" style="max-width:100%">
+      <source src="lorem.mp4" type="video/mp4">
+      <track kind="captions" src="lorem.vtt" srclang="en" label="English" default>
+    </video>
+    <p><audio controls src="lorem.mp3"></audio></p>
+  </div>
+</section>
+
+<!-- P19: TEXT SIZE + DARK MODE (accessibility) -->
+<section id="access">
+  <div class="wrap">
+    <button type="button" class="btn" data-size="10">A+</button>
+    <button type="button" class="btn" data-size="-10">A-</button>
+    <button type="button" class="btn dark-toggle">Dark mode</button>
+  </div>
+</section>
+
+<!-- P20: CERTIFICATE (prints only this block) -->
+<section id="certificate" class="certificate">
+  <div class="wrap">
+    <div class="box"><h2>Lorem certificate</h2><h3 contenteditable="true">Lorem name</h3><p>Lorem ipsum dolor sit amet.</p></div>
+    <p><button type="button" class="btn" onclick="print()">Print</button></p>
+  </div>
+</section>
+
+</template>
+
+<script>
+/* preview: address ending in #all shows every extra part */
+const all = (s, root = document) => [...root.querySelectorAll(s)];
+const mixed = list => list.sort(() => Math.random() - 0.5);
+if (location.hash === "#all") document.querySelector("main").append(document.getElementById("shelf").content.cloneNode(true));
+
+/* ===== QUIZ SCORING (no need to edit) ===== */
+const form = document.getElementById("quizForm");
+const score = document.getElementById("score");
+const clearFeedback = () => { form.querySelectorAll(".fb").forEach(f => f.remove()); score.textContent = ""; };
+
+if (form) form.onreset = clearFeedback;
+if (form) form.onsubmit = e => {
+  e.preventDefault();
+  clearFeedback();
+  const questions = [...form.querySelectorAll("fieldset")];
+  let total = 0;
+  questions.forEach(q => {
+    const radios = [...q.querySelectorAll("input[type=radio]")];
+    const typed = [...q.querySelectorAll("select, input[type=text]")];
+    const ok = radios.every(r => r.checked === r.hasAttribute("data-correct")) &&
+               typed.every(t => t.value.trim().toLowerCase() === t.dataset.answer.toLowerCase());
+    if (ok) total++;
+    q.insertAdjacentHTML("beforeend", `<p class="fb"><b>${ok ? "✓ Correct." : "✗ Not quite."}</b> ${q.dataset.why}</p>`);
+  });
+  score.textContent = "Score: " + total + " / " + questions.length;
+};
+
+/* ===== VIDEO NOTES: light up in time, click to jump (no need to edit) ===== */
+const notes = [...document.querySelectorAll("[data-time]")];
+let player;
+const api = document.createElement("script");
+api.src = "https://www.youtube.com/iframe_api";
+if (document.getElementById("player")) document.head.append(api);
+window.onYouTubeIframeAPIReady = () => {
+  const p = new YT.Player("player", { events: { onReady: () => player = p } });
+};
+setInterval(() => {
+  if (!player) return;
+  const passed = notes.filter(n => player.getCurrentTime() >= n.dataset.time);
+  notes.forEach(n => n.classList.toggle("now", n === passed[passed.length - 1]));
+}, 500);
+notes.forEach(n => n.onclick = () => {
+  if (player) { player.seekTo(Number(n.dataset.time), true); player.playVideo(); }
+});
+
+/* matching game */
+all(".match").forEach(game => {
+  all(".meanings button", game).sort(() => Math.random() - 0.5).forEach(b => b.parentElement.append(b));
+  let picked = null;
+  const msg = game.querySelector(".result");
+  all(".terms button", game).forEach(t => t.onclick = () => {
+    all(".terms button", game).forEach(x => x.classList.remove("picked"));
+    picked = t; t.classList.add("picked");
+  });
+  /* drag and drop works too */
+  all(".terms button", game).forEach(t => { t.draggable = true; t.ondragstart = e => { e.dataTransfer.setData("text", ""); t.click(); }; });
+  all(".meanings button", game).forEach(m => { m.ondragover = e => e.preventDefault(); m.ondrop = e => { e.preventDefault(); m.click(); }; });
+  all(".meanings button", game).forEach(m => m.onclick = () => {
+    if (!picked) { msg.textContent = "Select a term first."; return; }
+    if (picked.dataset.pair !== m.dataset.pair) { msg.textContent = "Try again."; return; }
+    [picked, m].forEach(x => { x.classList.remove("picked"); x.classList.add("done"); x.disabled = true; });
+    picked = null;
+    const left = all(".terms button:not(.done)", game).length;
+    msg.textContent = left ? "Correct!" : "All matched. Great work!";
+  });
+});
+
+/* simple form */
+all("form.simple").forEach(f => f.onsubmit = e => {
+  e.preventDefault();
+  f.querySelector("[role=status]").textContent = "Thank you. Your answer was received.";
+});/* ===== PARTS SHELF code. Each part only runs if you pasted it. ===== */
+all(".tabs").forEach(box => {
+  const buttons = all(".tabbar button", box), panels = all(".panel", box);
+  const show = n => {
+    panels.forEach((p, i) => p.hidden = i !== n);
+    buttons.forEach((b, i) => { b.classList.toggle("outline", i !== n); b.setAttribute("aria-pressed", i === n); });
+  };
+  buttons.forEach((b, i) => b.onclick = () => show(i));
+  show(0);
+});
+
+all(".flip").forEach(c => c.onclick = () => c.classList.toggle("turned"));
+all(".open-pop").forEach(b => b.onclick = () => b.nextElementSibling.showModal());
+
+all(".order").forEach(list => {
+  const section = list.closest("section"), msg = section.querySelector(".result");
+  const items = all("li", list);
+  items.forEach((li, i) => {
+    li.dataset.pos = i;
+    li.innerHTML = `<span>${li.innerHTML}</span><button type="button" class="btn outline" aria-label="Move up">↑</button><button type="button" class="btn outline" aria-label="Move down">↓</button>`;
+    const [up, down] = all("button", li);
+    up.onclick = () => li.previousElementSibling && list.insertBefore(li, li.previousElementSibling);
+    down.onclick = () => li.nextElementSibling && list.insertBefore(li.nextElementSibling, li);
+  });
+  mixed([...items]).forEach(li => list.append(li));
+  if (all("li", list).every((li, i) => li.dataset.pos == i)) list.append(list.firstElementChild);
+  section.querySelector(".check-order").onclick = () => {
+    let right = 0;
+    all("li", list).forEach((li, i) => {
+      const ok = li.dataset.pos == i;
+      right += ok;
+      li.className = ok ? "right" : "wrong";
+    });
+    msg.textContent = `${right} of ${items.length} in the right place.`;
+  };
+});
+
+all(".memory").forEach(board => {
+  const msg = board.closest("section").querySelector(".result");
+  let open = [], moves = 0;
+  mixed(all("[data-pair]", board)).forEach(card => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "?";
+    b.onclick = () => {
+      if (b.className) return;
+      if (open.length === 2) { open.forEach(x => { x.className = ""; x.textContent = "?"; }); open = []; }
+      b.className = "up"; b.textContent = card.textContent; open.push(b);
+      if (open.length < 2) return;
+      moves++;
+      if (open[0].dataset.pair === open[1].dataset.pair) { open.forEach(x => x.className = "found"); open = []; }
+      const done = !all("button:not(.found)", board).length;
+      msg.textContent = done ? `All pairs found in ${moves} moves.` : `Moves: ${moves}`;
+    };
+    b.dataset.pair = card.dataset.pair;
+    card.replaceWith(b);
+    board.append(b);
+  });
+});
+
+all(".timer").forEach(box => {
+  const face = box.querySelector(".clock"), msg = box.querySelector(".result");
+  const seconds = Number(box.dataset.seconds);
+  const show = s => face.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  let id;
+  show(seconds);
+  box.querySelector("button").onclick = () => {
+    clearInterval(id);
+    let left = seconds;
+    show(left); msg.textContent = "";
+    id = setInterval(() => { show(--left); if (left <= 0) { clearInterval(id); msg.textContent = "Time is up."; } }, 1000);
+  };
+});
+
+all(".todo").forEach(box => {
+  const boxes = all("input[type=checkbox]", box), bar = box.querySelector("progress"), msg = box.querySelector(".result");
+  const update = () => {
+    const n = boxes.filter(b => b.checked).length;
+    bar.max = boxes.length; bar.value = n;
+    msg.textContent = `${n} of ${boxes.length} done`;
+  };
+  box.onchange = update;
+  update();
+});
+
+let size = 100;
+all("[data-size]").forEach(b => b.onclick = () => {
+  size = Math.min(150, Math.max(90, size + Number(b.dataset.size)));
+  document.documentElement.style.fontSize = size + "%";
+  document.body.style.fontSize = size + "%";
+});
+all(".dark-toggle").forEach(b => b.onclick = () => document.body.classList.toggle("dark"));
+all(".deck").forEach(deck => {
+  const slides = all(".show", deck);
+  let now = 0;
+  const go = step => { now = (now + step + slides.length) % slides.length; slides.forEach((x, i) => x.classList.toggle("on", i === now)); };
+  deck.querySelector(".back").onclick = () => go(-1);
+  deck.querySelector(".next").onclick = () => go(1);
+  go(0);
+});
+</script>
+
+<!-- ===================== THEORY NOTES START =====================
+     Delete this whole block before you submit.
+
+######################################################################
+THEORY NOTES
+######################################################################
+
+HOW TO ANSWER "which theory did you use and why?"
+  Theory name -> who -> what it says in one line -> where it is on my page.
+  Example: "I used scaffolding (Vygotsky). Learners get support inside
+  their ZPD, which is slowly removed. My page gives objectives and key
+  words first, and hints become fewer in the quiz."
+
+READY SENTENCES (edit to match your page)
+  Visual hierarchy   The biggest text and most space guide the eye first.
+  Spatial contiguity Notes sit beside the video, so no searching.
+  Temporal contiguity Each note lights up when the video explains it.
+  Consistency        One colour set and one button style everywhere.
+  Accessibility      High contrast, big buttons, labels, text size, CC.
+  Pre-scaffolding    Objectives, key words, prior knowledge question.
+  Post-scaffolding   Summary table, memory trick, reflection.
+  Feedback           Instant reason for every answer (reinforcement).
+  Bloom              Quiz uses Remember, Understand and Apply.
+
+----------------------------------------------------------------------
+Ch1  INSTRUCTIONAL DESIGN
+----------------------------------------------------------------------
+1.1 ID = turning learning theory into plans for materials, activities,
+    resources and evaluation. Goal: effective, efficient, appealing.
+1.2 ADDIE
+    Analysis        needs, learners, goals, limits
+    Design          objectives, content, order, media, assessment
+    Development     build and test
+    Implementation  deliver and improve
+    Evaluation      formative (during), summative (end)
+
+----------------------------------------------------------------------
+Ch2  NEEDS ASSESSMENT
+----------------------------------------------------------------------
+2.1 Finds the GAP between now and the wanted state.
+2.2 When: a problem, something new to learn, re-checking a system.
+2.3 Data: interview, questionnaire, observation, documents, subject
+    expert, focus group.
+2.4 Output: report with audience, priority needs, recommendations.
+
+----------------------------------------------------------------------
+Ch3  LEARNING CONTEXT
+----------------------------------------------------------------------
+3.1 Assessment finds the gap. Analysis finds WHY it exists.
+3.2 Context: physical, social, culture, mental state, technology.
+3.3 Tessmer and Richey:
+    Orienting      learner goals, usefulness, accountability
+    Instructional  facilities, setting, schedule
+    Transfer       where the skill is used later
+
+----------------------------------------------------------------------
+Ch4  LEARNERS
+----------------------------------------------------------------------
+4.1 Similar: senses, information processing, learning types, growth.
+    Different: aptitude, cognitive style, personality, culture, gender,
+    development state, prior learning.
+4.2 Gardner: logical, linguistic, interpersonal, intrapersonal, musical,
+    visual-spatial, bodily, naturalist, existential.
+4.3 Hearing: captions. Vision: alt text, zoom, not colour alone.
+    Movement: keyboard. Slow internet: small files. Processing: chunks.
+    UDL = design for everyone from the start.
+
+----------------------------------------------------------------------
+Ch5  LEARNING TASK
+----------------------------------------------------------------------
+5.1 Domains: cognitive (think), affective (feel), psychomotor (do).
+5.2 Bloom (2001), low to high
+    Remember    name, list, match
+    Understand  explain, summarise, classify
+    Apply       solve, use
+    Analyze     compare, organise
+    Evaluate    judge, justify
+    Create      design, build
+5.3 Gagne outcomes: intellectual skills, cognitive strategy, verbal
+    information, attitude, motor skills.
+5.4 Task analysis: prerequisites -> how it is learned -> write steps ->
+    check with experts.
+5.5 Objective = behaviour + condition + standard.
+    "Given a paragraph, underline at least 90% of the verbs."
+
+----------------------------------------------------------------------
+Ch6  INSTRUCTIONAL STRATEGY
+----------------------------------------------------------------------
+6.1 Supplantive: HIGH scaffolding, instruction gives support (beginners)
+    Generative:  LOW scaffolding, learner builds it (advanced)
+    Shared:      support fades as the learner improves
+6.2 Lesson: introduction, body, conclusion, assessment.
+    Strategies: organizational, delivery, management.
+6.3 Gagne's 9 events
+    1 gain attention      2 state objectives   3 recall prior knowledge
+    4 present content     5 guide              6 practise
+    7 give feedback       8 assess             9 retain and transfer
+6.4 Reduce cognitive load
+    Off-loading (use narration), Segmenting (small parts), Pretraining
+    (key words first), Weeding (remove extras), Signaling (highlight),
+    Aligning (words next to picture = SPATIAL), Eliminating redundancy,
+    Synchronizing (sound with picture = TEMPORAL), Individualizing.
+
+----------------------------------------------------------------------
+Ch7  THEORIES ON ID
+----------------------------------------------------------------------
+7.1 Theory explains. Principle is a practical guideline from theory.
+7.2 Foundations: communication, systems, learning, developmental,
+    instructional theory.
+7.3 Communication: source -> medium -> receiver -> feedback.
+    Noise = distraction.
+7.4 Systems: connected parts work together for one goal (orchestra).
+7.5 Behaviorism (Pavlov, Skinner): learning = observable behaviour.
+    Classical: signal linked to a natural response (bell, food).
+    Operant: consequences shape behaviour.
+    Reinforcement (positive adds good, negative removes bad) INCREASES.
+    Punishment DECREASES.
+    Design: practice, repetition, feedback, rewards.
+7.6 Cognitivism: learning = mental processing.
+    Sensory memory -> working memory (small, short) -> long-term
+    memory (permanent, unlimited).
+    Design: objectives, prior knowledge, chunking, cues, rehearsal.
+7.7 Constructivism: learners build their own meaning.
+    Design: prior knowledge, real tasks, activity, discussion,
+    scaffolding, reflection, many resources, critical thinking.
+7.8 Others: connectivism, humanism, social learning, experiential,
+    andragogy (adult learning).
+7.9 Piaget: DEVELOPMENT before LEARNING
+    Sensorimotor 0-2, Preoperational 2-7, Concrete 7-11, Formal 11+
+7.10 Vygotsky: LEARNING before DEVELOPMENT
+    ZPD = gap between alone and with help. MKO = more knowing other.
+    Scaffolding = help that is slowly removed. Social interaction,
+    private speech, culture.
+7.11 Also: Erikson (psychosocial), Kohlberg (moral), Bandura (social
+    learning).
+7.12 ID models: ADDIE, Dick and Carey, Gagne, Merrill, ASSURE, ARCS.
+    Choose by objectives, learners, resources.
+
+----------------------------------------------------------------------
+Ch8  MEDIA SPECIFICATION
+----------------------------------------------------------------------
+8.1 Media: text, audio, graphics, video, animation.
+8.2 Steps: look and feel -> interface -> interaction and feedback ->
+    video and audio -> text -> graphics and animation.
+8.3 Interface: simple, white space, consistent screen and navigation.
+    Theme fits the real job. Animation must not distract.
+8.4 Content: review first, clear words, examples, let learners succeed.
+
+----------------------------------------------------------------------
+Ch9  ASSESSMENT AND EVALUATION
+----------------------------------------------------------------------
+9.1 Assessment: measure to improve (formative).
+    Evaluation: judge final value (summative).
+9.2 Norm-referenced: compare people. Criterion-referenced: compare
+    with a standard (e.g. a pass mark).
+9.3 Entry skills test, pre-assessment, post-assessment.
+
+######################################################################
+CODE HELP
+######################################################################
+Row:      display:flex; gap:1rem; justify-content:space-between;
+          align-items:center; flex-wrap:wrap;
+Columns:  display:grid; grid-template-columns:1fr 1fr; gap:1rem;
+Centre:   display:grid; place-items:center;
+Spacing:  margin = outside, padding = inside.   margin:0 auto = centre
+Position: parent position:relative; child position:absolute; top:10px;
+Phone:    @media (max-width:700px) { .two { grid-template-columns:1fr; } }
+Image:    <img src="a.jpg" alt="what it shows">
+Link:     <a href="page2.html">  or  <a href="#quiz">
+Video:    <video controls src="clip.mp4"></video>
+Audio:    <audio controls src="voice.mp3"></audio>
+CSS file: <link rel="stylesheet" href="style.css">
+Move:     @keyframes go { to { transform:translateX(200px); } }
+          .x { animation: go 2s infinite alternate; }
+
+IF JAVASCRIPT IS NOT ALLOWED (quiz feedback using CSS only)
+  HTML:  <fieldset><label><input type="radio" name="a" class="yes"> A</label>
+         <label><input type="radio" name="a" class="no"> B</label>
+         <p class="ok">Correct</p><p class="bad">Wrong</p></fieldset>
+  CSS:   .ok, .bad { display:none; }
+         fieldset:has(.yes:checked) .ok { display:block; }
+         fieldset:has(.no:checked) .bad { display:block; }
+  Score: body { counter-reset:s; }  .yes:checked { counter-increment:s; }
+         .total::after { content: counter(s); }
+         <p class="total">Score: </p>   (put it AFTER the questions)
+
+PROBLEMS
+  Video error 153       open with Live Server, not by double-click
+  CSS not working       missing } or ;   or class name spelled differently
+  Buttons not working   Cmd+Option+J in Chrome, read the red line
+  Old page showing      Cmd+Shift+R
+  Undo Cmd+Z   Save Cmd+S   Find Cmd+F
+
+BEFORE YOU SUBMIT
+  [ ] narrow window looks fine     [ ] Drive link set to anyone can view
+
+     ====================== THEORY NOTES END ====================== -->
+</body>
+</html>

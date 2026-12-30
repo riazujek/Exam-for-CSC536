@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- Change the words between the tags. Comments say what goes where. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Lorem Ipsum</title> <!-- browser tab title -->
+<style>
+/* THEME: change colours here */
+:root { --main: #1d4f91; --dark: #12335f; --soft: #ebf1f8; --ink: #14213d; --mark: #ffdf80; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; font-family: Arial, sans-serif; font-size: 18px; line-height: 1.6; color: var(--ink); background: #fff; }
+.wrap { width: min(1000px, 100% - 2rem); margin: 0 auto; }
+section { padding: 3rem 0; }
+h1 { font-size: 3rem; line-height: 1.2; }
+
+/* menu */
+nav { position: sticky; top: 0; background: var(--dark); }
+nav a { display: inline-block; padding: 0.8rem 1rem; color: #fff; text-decoration: none; }
+
+/* one button style */
+.btn { display: inline-block; min-height: 48px; padding: 0.6rem 1.3rem; font: inherit; font-weight: bold; color: #fff; background: var(--main); border: 0; border-radius: 8px; cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--dark); }
+
+/* boxes and columns */
+.box, fieldset { background: var(--soft); border: 0; border-radius: 8px; padding: 1.2rem; margin: 0 0 1rem; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* video + notes */
+.video { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+.notes button { display: block; width: 100%; min-height: 48px; margin-bottom: 0.5rem; padding: 0.5rem 1rem; text-align: left; font: inherit; color: var(--ink); background: var(--soft); border: 2px solid transparent; border-radius: 8px; cursor: pointer; }
+.notes button.now { background: var(--mark); border-color: var(--ink); }
+
+/* quiz */
+legend { float: left; width: 100%; font-weight: bold; }
+legend + * { clear: both; }
+fieldset label { display: block; padding: 0.3rem 0; }
+input[type=text], select, textarea { min-height: 44px; padding: 0.4rem; font: inherit; max-width: 100%; }
+textarea { width: 100%; min-height: 100px; }
+
+footer { background: var(--dark); color: #fff; padding: 1rem 0; }
+@media (max-width: 700px) { .two { grid-template-columns: 1fr; } h1 { font-size: 2.2rem; } }
+</style>
+</head>
+<body>
+
+<!-- ===== MENU: one link per section ===== -->
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="#home">Lorem</a>
+    <a href="#before">Ipsum</a>
+    <a href="#watch">Dolor</a>
+    <a href="#after">Sit</a>
+    <a href="#quiz">Amet</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===== HERO: topic title, one sentence, start button ===== -->
+<section id="home">
+  <div class="wrap">
+    <h1>Lorem ipsum dolor sit amet</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <a class="btn" href="#before">Lorem ipsum</a>
+  </div>
+</section>
+
+<!-- ===== BEFORE VIDEO: objectives, key words, prior knowledge ===== -->
+<section id="before">
+  <div class="wrap">
+    <h2>Lorem ipsum</h2>
+    <div class="two">
+      <div class="box">
+        <h3>Lorem objectives</h3> <!-- what learners will be able to do -->
+        <ul>
+          <li>Lorem ipsum dolor sit amet.</li>
+          <li>Consectetur adipiscing elit.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Lorem key words</h3> <!-- words to know first -->
+        <p><b>Lorem:</b> ipsum dolor sit amet.</p>
+        <p><b>Ipsum:</b> consectetur adipiscing elit.</p>
+      </div>
+    </div>
+    <label for="prior">Lorem ipsum dolor sit amet?</label> <!-- "what do you already know?" -->
+    <textarea id="prior"></textarea>
+  </div>
+</section>
+
+<!-- ===== VIDEO + NOTES ===== -->
+<section id="watch">
+  <div class="wrap">
+    <h2>Lorem ipsum</h2>
+    <div class="two">
+      <!-- replace VIDEO_ID_00 with the 11 characters after "v=" -->
+      <iframe id="player" class="video" title="Lorem ipsum video"
+        src="https://www.youtube.com/embed/VIDEO_ID_00?enablejsapi=1"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <!-- data-time = seconds in the video where this note belongs -->
+      <div class="notes">
+        <button type="button" data-time="0">Lorem ipsum dolor</button>
+        <button type="button" data-time="60">Sit amet consectetur</button>
+        <button type="button" data-time="120">Adipiscing elit sed</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AFTER VIDEO: summary and reflection ===== -->
+<section id="after">
+  <div class="wrap">
+    <h2>Lorem ipsum</h2>
+    <div class="box">
+      <ul> <!-- main points -->
+        <li>Lorem ipsum dolor sit amet.</li>
+        <li>Consectetur adipiscing elit.</li>
+      </ul>
+    </div>
+    <label for="reflect">Lorem ipsum dolor sit amet?</label> <!-- reflection question -->
+    <textarea id="reflect"></textarea>
+  </div>
+</section>
+
+<!-- ===== QUIZ =====
+  data-correct  = put on the right option (move it)
+  data-answer   = the right dropdown choice or typed word
+  data-why      = feedback shown after checking -->
+<section id="quiz">
+  <div class="wrap">
+    <h2>Lorem quiz</h2>
+    <form id="quizForm">
+
+      <!-- Q1 multiple choice -->
+      <fieldset data-why="Lorem ipsum dolor sit amet.">
+        <legend>1. Lorem ipsum dolor?</legend>
+        <p>Skill: Lorem</p> <!-- Bloom level -->
+        <label><input type="radio" name="q1" required data-correct> Lorem</label>
+        <label><input type="radio" name="q1"> Ipsum</label>
+        <label><input type="radio" name="q1"> Dolor</label>
+      </fieldset>
+
+      <!-- Q2 true or false -->
+      <fieldset data-why="Lorem ipsum dolor sit amet.">
+        <legend>2. Lorem ipsum dolor sit amet.</legend>
+        <p>Skill: Lorem</p>
+        <label><input type="radio" name="q2" required data-correct> True</label>
+        <label><input type="radio" name="q2"> False</label>
+      </fieldset>
+
+      <!-- Q3 matching -->
+      <fieldset data-why="Lorem ipsum dolor sit amet.">
+        <legend>3. Lorem ipsum matching.</legend>
+        <p>Skill: Lorem</p>
+        <label>Lorem <select required data-answer="Dolor"><option value="">Choose</option><option>Dolor</option><option>Amet</option></select></label>
+        <label>Ipsum <select required data-answer="Amet"><option value="">Choose</option><option>Dolor</option><option>Amet</option></select></label>
+      </fieldset>
+
+      <!-- Q4 type the answer (answer in small letters) -->
+      <fieldset data-why="Lorem ipsum dolor sit amet.">
+        <legend>4. Lorem ipsum dolor?</legend>
+        <p>Skill: Lorem</p>
+        <input type="text" required aria-label="Your answer" data-answer="lorem">
+      </fieldset>
+
+      <!-- Q5 multiple choice (scenario) -->
+      <fieldset data-why="Lorem ipsum dolor sit amet.">
+        <legend>5. Lorem ipsum scenario?</legend>
+        <p>Skill: Lorem</p>
+        <label><input type="radio" name="q5" required data-correct> Lorem</label>
+        <label><input type="radio" name="q5"> Ipsum</label>
+        <label><input type="radio" name="q5"> Dolor</label>
+      </fieldset>
+
+      <button class="btn">Check answers</button>
+      <button class="btn" type="reset">Try again</button>
+      <h3 id="score" role="status"></h3>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Name (Student ID)</div></footer>
+
+<script>
+/* ===== QUIZ SCORING (no need to edit) ===== */
+const form = document.getElementById("quizForm");
+const score = document.getElementById("score");
+const clearFeedback = () => { form.querySelectorAll(".fb").forEach(f => f.remove()); score.textContent = ""; };
+
+form.onreset = clearFeedback;
+form.onsubmit = e => {
+  e.preventDefault();
+  clearFeedback();
+  const questions = [...form.querySelectorAll("fieldset")];
+  let total = 0;
+  questions.forEach(q => {
+    const radios = [...q.querySelectorAll("input[type=radio]")];
+    const typed = [...q.querySelectorAll("select, input[type=text]")];
+    const ok = radios.every(r => r.checked === r.hasAttribute("data-correct")) &&
+               typed.every(t => t.value.trim().toLowerCase() === t.dataset.answer.toLowerCase());
+    if (ok) total++;
+    q.insertAdjacentHTML("beforeend", `<p class="fb"><b>${ok ? "✓ Correct." : "✗ Not quite."}</b> ${q.dataset.why}</p>`);
+  });
+  score.textContent = "Score: " + total + " / " + questions.length;
+};
+
+/* ===== VIDEO NOTES: light up in time, click to jump (no need to edit) ===== */
+const notes = [...document.querySelectorAll("[data-time]")];
+let player;
+const api = document.createElement("script");
+api.src = "https://www.youtube.com/iframe_api";
+document.head.append(api);
+window.onYouTubeIframeAPIReady = () => {
+  const p = new YT.Player("player", { events: { onReady: () => player = p } });
+};
+setInterval(() => {
+  if (!player) return;
+  const passed = notes.filter(n => player.getCurrentTime() >= n.dataset.time);
+  notes.forEach(n => n.classList.toggle("now", n === passed[passed.length - 1]));
+}, 500);
+notes.forEach(n => n.onclick = () => {
+  if (player) { player.seekTo(Number(n.dataset.time), true); player.playVideo(); }
+});
+</script>
+</body>
+</html>
